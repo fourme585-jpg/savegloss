@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Savegloss – Unduh Video TikTok & Instagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--txt:#f5f5f7;--sub:#98989f;--blue:#0a84ff;--red:#ff453a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#1d3fff;top:-120px;left:-100px}
+.b2{width:320px;height:320px;background:#8a2be2;bottom:-100px;right:-80px;animation-delay:-6s}
+.b3{width:240px;height:240px;background:#00c2ff;top:45%;left:55%;opacity:.3;animation-delay:-12s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:48px 18px 40px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 20px 50px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+h1{font-size:clamp(34px,9vw,48px);font-weight:700;letter-spacing:-.03em;text-align:center;line-height:1.05}
+.lead{text-align:center;color:var(--sub);margin:12px auto 28px;font-size:16px;max-width:380px;line-height:1.45}
+.card{padding:18px}
+.tabs{display:flex;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);margin-bottom:14px;position:relative}
+.tab{flex:1;padding:10px;border:0;background:none;color:var(--sub);font:600 15px inherit;font-family:inherit;border-radius:12px;cursor:pointer;position:relative;z-index:1;transition:color .2s}
+.tab.on{color:#fff}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:15px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--txt);font:16px inherit;font-family:inherit;outline:none}
+input:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.35)}
+.btn{border:1px solid var(--edge);background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:0 16px;font:600 15px inherit;font-family:inherit;cursor:pointer;transition:transform .15s,background .2s;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.main{background:var(--blue);border-color:rgba(255,255,255,.3);width:100%;margin-top:12px;min-height:54px;font-size:17px;box-shadow:0 8px 24px rgba(10,132,255,.4)}
+.btn.main:hover{background:#2b95ff}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.msg{margin-top:14px;text-align:center;font-size:14px;color:var(--red);min-height:0;line-height:1.4}
+.msg.ok{color:#30d158}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#result{display:none;margin-top:16px;padding:16px}
+#result.show{display:block;animation:pop .35s cubic-bezier(.3,1.3,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.meta{display:flex;gap:14px;align-items:center}
+.meta img{width:84px;height:112px;object-fit:cover;border-radius:14px;background:#111;flex:none}
+.meta b{display:block;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta span{color:var(--sub);font-size:13px}
+.dl{display:grid;gap:8px;margin-top:14px}
+video{width:100%;max-height:320px;border-radius:16px;margin-top:14px;background:#000}
+.set{margin-top:16px;text-align:center}
+.set summary{color:var(--sub);font-size:13px;cursor:pointer;list-style:none}
+.set .glass{margin-top:10px;padding:14px;text-align:left;border-radius:20px}
+.set p{color:var(--sub);font-size:12.5px;line-height:1.5;margin:8px 0}
+.foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+  <h1>Unduh video,<br>tanpa watermark.</h1>
+  <p class="lead">Tempel tautan TikTok atau Instagram, lalu simpan videonya.</p>
+
+  <section class="glass card">
+    <div class="tabs" role="tablist">
+      <div class="pill" id="pill"></div>
+      <button class="tab on" role="tab" data-p="tt">TikTok</button>
+      <button class="tab" role="tab" data-p="ig">Instagram</button>
+    </div>
+    <div class="row">
+      <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://vt.tiktok.com/..." aria-label="Tautan video">
+      <button class="btn" id="paste" type="button">Tempel</button>
+    </div>
+    <button class="btn main" id="go" type="button">Cari video</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <section class="glass" id="result">
+    <div class="meta"><img id="cover" alt=""><div><b id="title"></b><span id="author"></span></div></div>
+    <video id="player" controls playsinline></video>
+    <div class="dl" id="dl"></div>
+    <button class="btn" id="clear" type="button" style="width:100%;margin-top:10px">Unduh video lain</button>
+  </section>
+
+  <details class="set">
+    <summary>Pengaturan API Instagram</summary>
+    <div class="glass">
+      <p>Instagram tidak punya API publik yang stabil. Masukkan alamat API pengunduh milik Anda (backend sendiri atau layanan berlangganan). Tulis <code>{url}</code> di tempat tautan video, dan API harus membalas JSON yang memuat tautan .mp4.</p>
+      <input id="igapi" placeholder="https://api-anda.com/ig?url={url}" aria-label="Alamat API Instagram">
+      <button class="btn" id="save" type="button" style="width:100%;margin-top:8px">Simpan</button>
+    </div>
+  </details>
+
+  <p class="foot">Unduh hanya konten milik Anda atau yang sudah mendapat izin pemiliknya.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let platform='tt';
+const TT_API='https://www.tikwm.com/api/?hd=1&url=';
+
+// Tab switch
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  platform=t.dataset.p;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('pill').style.transform=platform==='ig'?'translateX(100%)':'none';
+  $('url').placeholder=platform==='tt'?'https://vt.tiktok.com/...':'https://www.instagram.com/reel/...';
+  say('');
+});
+
+// Settings
+try{$('igapi').value=localStorage.getItem('igapi')||''}catch(e){}
+$('save').onclick=()=>{try{localStorage.setItem('igapi',$('igapi').value.trim());say('Pengaturan tersimpan.',true)}catch(e){say('Penyimpanan tidak tersedia di browser ini.')}};
+
+function say(t,ok){const m=$('msg');m.textContent=t;m.className='msg'+(ok?' ok':'')}
+function busy(b){$('go').disabled=b;$('go').innerHTML=b?'<span class="spin"></span> Memproses…':'Cari video'}
+
+$('paste').onclick=async()=>{
+  try{$('url').value=(await navigator.clipboard.readText()).trim();say('')}
+  catch(e){say('Izin clipboard ditolak. Tempel manual ke kolom tautan.')}
+};
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('clear').onclick=()=>{$('result').classList.remove('show');$('player').pause();$('url').value='';$('url').focus()};
+
+function abs(u,base){return u&&u.startsWith('/')?base+u:u}
+async function getJSON(u){
+  const r=await fetch(u);
+  if(!r.ok)throw new Error('http');
+  return r.json();
+}
+// Cari semua tautan mp4 / gambar dalam JSON apa pun
+function scan(o,out={v:[],i:null,t:null}){
+  if(typeof o==='string'){
+    if(/^https?:\/\//.test(o)){
+      if(/\.mp4|video_url|\/video\//i.test(o)&&!/\.(jpe?g|png|webp)/i.test(o))out.v.push(o);
+      else if(!out.i&&/\.(jpe?g|png|webp)/i.test(o))out.i=o;
+    }
+  }else if(o&&typeof o==='object'){
+    for(const k in o){
+      if((k==='title'||k==='caption'||k==='description')&&typeof o[k]==='string'&&!out.t)out.t=o[k];
+      scan(o[k],out);
+    }
+  }
+  return out;
+}
+
+async function fetchTikTok(link){
+  const j=await getJSON(TT_API+encodeURIComponent(link));
+  if(j.code!==0||!j.data)throw new Error(j.msg||'Video tidak ditemukan');
+  const d=j.data,b='https://www.tikwm.com';
+  const files=[];
+  if(d.hdplay)files.push({label:'Unduh video HD',url:abs(d.hdplay,b),name:'tiktok-hd.mp4'});
+  if(d.play)files.push({label:'Unduh video SD',url:abs(d.play,b),name:'tiktok.mp4'});
+  if(d.music)files.push({label:'Unduh audio MP3',url:abs(d.music,b),name:'tiktok-audio.mp3'});
+  return{title:d.title||'Video TikTok',author:d.author?'@'+(d.author.unique_id||d.author.nickname):'',cover:abs(d.cover,b),files};
+}
+
+async function fetchInstagram(link){
+  let api='';try{api=localStorage.getItem('igapi')||''}catch(e){}
+  if(!api)throw new Error('Atur API Instagram dulu di bagian "Pengaturan API Instagram" di bawah.');
+  const j=await getJSON(api.replace('{url}',encodeURIComponent(link)));
+  const s=scan(j);
+  if(!s.v.length)throw new Error('API tidak mengembalikan tautan video.');
+  return{title:s.t||'Video Instagram',author:'Instagram',cover:s.i,
+    files:s.v.slice(0,3).map((u,k)=>({label:'Unduh video'+(s.v.length>1?' '+(k+1):''),url:u,name:'instagram-'+(k+1)+'.mp4'}))};
+}
+
+$('go').onclick=async()=>{
+  const link=$('url').value.trim();
+  if(!/^https?:\/\//i.test(link))return say('Masukkan tautan yang diawali https://');
+  if(platform==='tt'&&!/tiktok\.com/i.test(link))return say('Itu bukan tautan TikTok. Pilih tab Instagram atau ganti tautannya.');
+  if(platform==='ig'&&!/instagram\.com|instagr\.am/i.test(link))return say('Itu bukan tautan Instagram. Pilih tab TikTok atau ganti tautannya.');
+  say('');busy(true);$('result').classList.remove('show');
+  try{
+    const r=platform==='tt'?await fetchTikTok(link):await fetchInstagram(link);
+    show(r);
+  }catch(e){
+    say(e.message==='http'||e.name==='TypeError'
+      ?'Gagal terhubung ke layanan. Periksa koneksi internet, atau buka file ini dari browser (bukan di dalam pratinjau chat).'
+      :e.message);
+  }
+  busy(false);
+};
+
+function show(r){
+  $('title').textContent=r.title;$('author').textContent=r.author;
+  $('cover').src=r.cover||'';$('cover').style.display=r.cover?'block':'none';
+  const v=r.files.find(f=>f.name.endsWith('.mp4'));
+  $('player').src=v?v.url:'';$('player').poster=r.cover||'';
+  const box=$('dl');box.innerHTML='';
+  r.files.forEach(f=>{
+    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=f.label;
+    b.onclick=()=>download(f,b);box.appendChild(b);
+  });
+  $('result').classList.add('show');
+  $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function download(f,btn){
+  const old=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span> Mengunduh…';
+  try{
+    const res=await fetch(f.url);if(!res.ok)throw 0;
+    const blob=await res.blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    say('Unduhan dimulai.',true);
+  }catch(e){
+    // Fallback jika diblokir CORS: buka langsung
+    window.open(f.url,'_blank','noopener');
+    say('Dibuka di tab baru. Tekan lama video lalu pilih Simpan.',true);
+  }
+  btn.disabled=false;btn.textContent=old;
+}
+</script>
+</body>
+</html>
